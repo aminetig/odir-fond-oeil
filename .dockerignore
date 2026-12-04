@@ -1,0 +1,15 @@
+# Le contexte Docker ne doit contenir que le code et le modèle servi (pas les 1,5 Go de données)
+data/
+models/colab/
+models/*.npz
+models/*.pkl
+notebooks/
+colab/
+reports/
+results/
+tests/
+scripts/
+**/__pycache__
+.pytest_cache/
+.venv/
+.git/

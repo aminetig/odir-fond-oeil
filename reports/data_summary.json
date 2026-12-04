@@ -1,0 +1,51 @@
+{
+  "images": 6392,
+  "patients": 3358,
+  "per_split": {
+    "train": 4565,
+    "test": 914,
+    "val": 913
+  },
+  "per_class_and_split": {
+    "N": {
+      "train": 2053,
+      "val": 410,
+      "test": 410
+    },
+    "D": {
+      "train": 1149,
+      "val": 230,
+      "test": 229
+    },
+    "G": {
+      "train": 203,
+      "val": 40,
+      "test": 41
+    },
+    "C": {
+      "train": 209,
+      "val": 42,
+      "test": 42
+    },
+    "A": {
+      "train": 190,
+      "val": 38,
+      "test": 38
+    },
+    "H": {
+      "train": 90,
+      "val": 19,
+      "test": 19
+    },
+    "M": {
+      "train": 165,
+      "val": 33,
+      "test": 34
+    },
+    "O": {
+      "train": 506,
+      "val": 101,
+      "test": 101
+    }
+  }
+}

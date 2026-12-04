@@ -1,0 +1,9 @@
+{
+  "arch": "resnet50",
+  "onnx_size_mb": 89.7,
+  "images": 64,
+  "onnx_vs_pytorch_max_abs_diff": 2.8312206268310547e-06,
+  "onnx_vs_pytorch_same_class": 1.0,
+  "onnx_vs_colab_gpu_max_abs_diff": 0.00981062650680542,
+  "onnx_vs_colab_gpu_same_class": 1.0
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODIR : dépistage</title>
+<style>
+  :root { --bg:#fff; --ink:#191919; --muted:#666; --line:#e6e6e6; --accent:#257de0; --warn:#b3261e; --ok:#1b7a2f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#333; --accent:#338ced; --warn:#f28b82; --ok:#81c995; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; }
+  .row { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  img { width:260px; max-width:100%; border-radius:8px; border:1px solid var(--line); display:none; }
+  .out { flex:1; min-width:260px; }
+  .verdict { font-size:18px; font-weight:600; margin:0 0 8px; }
+  .refer { color:var(--warn); } .clear { color:var(--ok); }
+  .bar { display:grid; grid-template-columns:190px 1fr 52px; gap:8px; align-items:center; font-size:13px; margin:3px 0; }
+  .track { background:var(--line); height:8px; border-radius:4px; overflow:hidden; }
+  .fill { background:var(--accent); height:100%; border-radius:4px; }
+  .muted { color:var(--muted); font-size:13px; }
+  input[type=file] { margin-bottom:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dépistage sur fond d'œil</h1>
+  <p class="sub">Démonstration d'un modèle entraîné sur ODIR-5K. Ce n'est pas un dispositif médical.</p>
+  <input type="file" id="file" accept="image/*">
+  <div class="row">
+    <img id="preview" alt="Fond d'œil envoyé">
+    <div class="out" id="out"></div>
+  </div>
+</main>
+<script>
+const NAMES = {N:"Normal", D:"Rétinopathie diabétique", G:"Glaucome", C:"Cataracte", A:"DMLA",
+               H:"Rétinopathie hypertensive", M:"Myopie pathologique", O:"Autre anomalie"};
+const out = document.getElementById("out");
+document.getElementById("file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(file); img.style.display = "block";
+  out.textContent = "Analyse…";
+  const body = new FormData(); body.append("file", file);
+  const res = await fetch("/predict", {method: "POST", body});
+  const r = await res.json();
+  if (!res.ok) { out.textContent = r.detail || "Erreur"; return; }
+  out.replaceChildren();
+  const v = document.createElement("p");
+  v.className = "verdict " + (r.refer ? "refer" : "clear");
+  v.textContent = r.refer ? "À orienter vers un ophtalmologue" : "Pas d'anomalie détectée";
+  out.append(v);
+  if (r.alerts.length) {
+    const a = document.createElement("p");
+    a.textContent = "Suspicion : " + r.alerts.map(x => x.name).join(", ");
+    out.append(a);
+  }
+  Object.entries(r.probabilities).sort((a, b) => b[1] - a[1]).forEach(([code, p]) => {
+    const row = document.createElement("div"); row.className = "bar";
+    const name = document.createElement("span"); name.textContent = NAMES[code];
+    const track = document.createElement("div"); track.className = "track";
+    const fill = document.createElement("div"); fill.className = "fill"; fill.style.width = (p * 100) + "%";
+    track.append(fill);
+    const val = document.createElement("span"); val.textContent = (p * 100).toFixed(1) + " %";
+    row.append(name, track, val); out.append(row);
+  });
+  const m = document.createElement("p"); m.className = "muted";
+  m.textContent = `Calcul : ${r.latency_ms} ms · modèle ${r.model_version}`;
+  out.append(m);
+});
+</script>
+</body>
+</html>

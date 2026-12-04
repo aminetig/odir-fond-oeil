@@ -1,0 +1,20 @@
+# Données ODIR-5K (licence du dataset : ne pas redistribuer) et archives Colab
+data/
+colab/*.zip
+colab/*.lnk
+
+# Modèles : trop lourds pour Git (le .onnx est publié en Release GitHub)
+models/*.onnx
+models/*.pt
+models/*.npz
+models/*.zip
+models/*.pkl
+models/colab/*.pt
+models/colab/*.npz
+
+# Environnement et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc

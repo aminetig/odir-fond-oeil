@@ -1,0 +1,9 @@
+{
+  "arch": "resnet50",
+  "layer": "layer4[-1]",
+  "test_images": 914,
+  "heat_on_retina_mean": 0.9844090955523485,
+  "heat_on_retina_p10": 0.9708616137504578,
+  "retina_area_share_mean": 0.7809668247021638,
+  "images_with_less_than_half_heat_on_retina": 1
+}

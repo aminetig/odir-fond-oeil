@@ -1,0 +1,48 @@
+{
+  "direct": {
+    "model_version": "odir-resnet50-2026-12-03-926f651d",
+    "preprocess": {
+      "p50_ms": 11.6,
+      "p95_ms": 16.3,
+      "mean_ms": 11.8,
+      "n": 200
+    },
+    "inference": {
+      "p50_ms": 161.8,
+      "p95_ms": 233.5,
+      "mean_ms": 168.8,
+      "n": 200
+    },
+    "total": {
+      "p50_ms": 172.9,
+      "p95_ms": 245.1,
+      "mean_ms": 180.6,
+      "n": 200
+    },
+    "machine": {
+      "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+      "logical_cores": 4,
+      "os": "Windows 10"
+    }
+  },
+  "docker_api": {
+    "url": "http://localhost:8000",
+    "end_to_end": {
+      "p50_ms": 245.7,
+      "p95_ms": 536.9,
+      "mean_ms": 276.6,
+      "n": 200
+    },
+    "server_side": {
+      "p50_ms": 226.9,
+      "p95_ms": 522.7,
+      "mean_ms": 262.3,
+      "n": 200
+    },
+    "machine": {
+      "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+      "logical_cores": 4,
+      "os": "Windows 10"
+    }
+  }
+}

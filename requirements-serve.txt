@@ -1,0 +1,8 @@
+# Ce dont l'API a besoin, et rien d'autre : ni PyTorch ni pandas.
+onnxruntime==1.22.0
+numpy==2.2.6
+pillow==11.2.1
+fastapi==0.115.12
+pydantic==2.11.5
+uvicorn==0.34.3
+python-multipart==0.0.20
